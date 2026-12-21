@@ -27,7 +27,7 @@
 						<Script purpose="none" value="none"/>
 					</AnnotationStraight>
 					<Catalog>
-						<CatalogADC5050 url="ftp://cdsarc.u-strasbg.fr/pub/cats/V/50/catalog.gz">
+						<CatalogADC5050 url="https://vizier.cfa.harvard.edu/ftp/cats/V/50/catalog.gz">
 							<Artwork name="Aqr" url="https://raw.githubusercontent.com/Stellarium/stellarium/master/skycultures/modern/aquarius.png">
 								<Popper>
 									<Position name="8892">
@@ -512,7 +512,7 @@
 						<Script purpose="none" value="none"/>
 					</AnnotationStraight>
 					<Catalog>
-						<CatalogADC5050 url="ftp://cdsarc.u-strasbg.fr/pub/cats/V/50/catalog.gz">
+						<CatalogADC5050 url="https://vizier.cfa.harvard.edu/ftp/cats/V/50/catalog.gz">
 							<Artwork name="And" url="https://raw.githubusercontent.com/Stellarium/stellarium/master/skycultures/modern/andromeda.png">
 								<Popper>
 									<Position name="226">

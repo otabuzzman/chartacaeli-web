@@ -981,7 +981,7 @@
 						<Frame number="352" anchor="middle"/>
 					</AnnotationStraight>
 					<Catalog>
-						<CatalogADC7118 url="ftp://cdsarc.u-strasbg.fr/pub/cats/VII/118/ngc2000.dat" index="ftp://cdsarc.u-strasbg.fr/pub/cats/VII/118/names.dat">
+						<CatalogADC7118 url="https://vizier.cfa.harvard.edu/ftp/cats/VII/118/ngc2000.dat" index="https://vizier.cfa.harvard.edu/ftp/cats/VII/118/names.dat">
 						<!--how to find equal named objects in supplementary catalog file names.dat:-->
 						<!--1. $ sort names.dat | uniq -w 35 -D >names.dup-->
 						<!--2. manually remove 1st of multiple objects (e.g. notepad++)-->
