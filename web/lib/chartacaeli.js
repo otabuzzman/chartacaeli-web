@@ -565,6 +565,21 @@ function eaPolLod() {
 	// trace FSM
 	console.log("POL-LOD-"+stateName[compThis.stat]) ;
 }
+/* Bootstrap ignores hide requests while a modal is still fading in. */
+function showReadyDialog() {
+	var feedback = $('#ccDgInfoFDB') ;
+	var phase = feedback.data('modalPhase') ;
+	if (phase === 'show') {
+		feedback.one('shown.bs.modal', showReadyDialog) ;
+	} else if (phase === 'shown' || phase === 'hide') {
+		feedback.one('hidden.bs.modal', showReadyDialog) ;
+		if (phase === 'shown') {
+			feedback.modal('hide') ;
+		}
+	} else {
+		$('#ccDgInfoRDY').modal('show') ;
+	}
+}
 function eaPolPcd(creq) {
 	// save state and event
 	compThis.Hstate = State.POL ;
@@ -579,12 +594,9 @@ function eaPolPcd(creq) {
 	if ($('#ccDgWarnDIS').hasClass('show')) {
 		$('#ccDgWarnDIS').modal('toggle') ;
 	}
-	if ($('#ccDgInfoFDB').hasClass('show')) {
-		$('#ccDgInfoFDB').modal('toggle') ;
-	}
 	$('#ccDgInfoRDY a').attr('href', pdf) ;
 	$('#ccDgInfoRDY img').attr('src', ico) ;
-	$('#ccDgInfoRDY').modal('toggle') ;
+	showReadyDialog() ;
 	$('#ccBtnExec').find('span').toggleClass('d-none') ;
 	// update FSM
 	compThis.stat = $('#ccBtnExec').data('Hstate') ;
@@ -880,6 +892,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	/* addEventListener doesn't work with Bootstrap (SO #24211185) */
 	$('#ccGalleryCarousel').on('slid.bs.carousel', updateBtnConf) ;
+	$('#ccDgInfoFDB').on('show.bs.modal shown.bs.modal hide.bs.modal hidden.bs.modal', function (e) {
+		$(this).data('modalPhase', e.type) ;
+	}) ;
 
 	document.addEventListener('scroll', fadeCaptionOutro ) ;
 
